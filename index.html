@@ -1,700 +1,990 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reverse Website</title>
-    
-    <!-- Preconnect para melhor performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-    
-    <!-- Favicon -->
-    <link rel="icon" href="icon.png" type="image/png">
-    
-    <!-- Fonts e CSS externos -->
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-    <style>
-        /* ===== VARIÁVEIS CSS ===== */
-        :root {
-            --text-primary: #E0FFFF;
-            --blue-primary: #4682B4;
-            --blue-secondary: #6A5ACD;
-            --blue-tertiary: #4169E1;
-            --bg-dark: #1A1A1A;
-            --accent-light: #ADD8E6;
-            --accent-dark: #000080;
-            --neon-border: rgba(173, 216, 230, 0.7);
-            --neon-glow: #5CE1FE;
-            --shadow-primary: rgba(0, 0, 0, 0.3);
-            --shadow-hover: rgba(0, 0, 0, 0.6);
-            --transition-base: 0.3s ease-in-out;
-        }
-
-        /* ===== RESET E BASE ===== */
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            font-family: 'Orbitron', sans-serif;
-            color: var(--text-primary);
-            overflow-x: hidden;
-            background: 
-                radial-gradient(var(--neon-border) 1px, transparent 1px),
-                radial-gradient(var(--neon-border) 1px, transparent 1px);
-            background-position: 0 0, 20px 20px;
-            background-size: 40px 40px;
-            animation: bgPulse 6s infinite alternate;
-        }
-                    .theme-dark {
-                --text-primary: #E0FFFF;
-                --blue-primary: #003761;
-                --blue-secondary: #261c5f;
-                --blue-tertiary: #2a4185;
-                --bg-dark: #1A1A1A;
-                --accent-light: #ADD8E6;
-                --accent-dark: #000080;
-                --neon-border: rgba(173, 216, 230, 0.7);
-                --neon-glow: #5CE1FE;
-                --shadow-primary: rgba(0, 0, 0, 0.3);
-                --shadow-hover: rgba(0, 0, 0, 0.6);
-                --transition-base: 0.3s ease-in-out;
-            }
-
-
-        /* ===== ANIMAÇÕES ===== */
-        @keyframes bgPulse {
-            0% { background-color: var(--blue-primary); }
-            50% { background-color: var(--blue-secondary); }
-            100% { background-color: var(--blue-tertiary); }
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        /* ===== LAYOUT PRINCIPAL ===== */
-        .main-content {
-            text-align: center;
-            animation: float 3s ease-in-out infinite;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            width: 100%;
-            padding: 20px;
-        }
-
-        .logo {
-            width: 300px;
-            height: 300px;
-            object-fit: contain;
-        }
-
-        .title {
-            font-size: clamp(2.5rem, 8vw, 5rem);
-            font-weight: 700;
-            margin: 0;
-            text-shadow: 
-                -3px -3px 0 var(--accent-dark),
-                3px -3px 0 var(--accent-dark),
-                -3px 3px 0 var(--accent-dark),
-                3px 3px 0 var(--accent-dark);
-            letter-spacing: 2px;
-        }
-
-        /* ===== BOTÕES ===== */
-        .buttons-container {
-            display: flex;
-            gap: 25px;
-            margin-top: 50px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: flex;
-            align-items: center;
-            padding: 15px 30px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-size: 20px;
-            font-weight: 500;
-            color: white;
-            border: 2px solid var(--neon-border);
-            box-shadow: 0 5px 15px var(--shadow-primary);
-            transition: all var(--transition-base);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn::before {
-            content: '';
-            position: absolute;
-            inset: -2px;
-            z-index: -1;
-            filter: blur(8px);
-            opacity: 0;
-            transition: opacity var(--transition-base);
-            border-radius: 8px;
-        }
-
-        .btn:hover {
-            transform: translateY(-8px);
-            background-color: rgba(255, 255, 255, 0.15);
-            border-color: rgba(255, 255, 255, 0.5);
-        }
-
-        .btn:hover::before {
-            opacity: 1;
-        }
-
-        .btn i {
-            margin-right: 12px;
-            font-size: 26px;
-        }
-
-        /* Estilos específicos dos botões */
-        .btn-github {
-            background-color: #24292e;
-        }
-        .btn-github::before {
-            background: linear-gradient(45deg, #000, #474747, #000);
-        }
-        .btn-github:hover {
-            background-color: #1a1e22;
-            box-shadow: 0 15px 25px var(--shadow-hover), 0 0 20px rgba(88, 166, 255, 0.4);
-        }
-
-        .btn-bluesky {
-            background-color: #0085FF;
-        }
-        .btn-bluesky::before {
-            background: linear-gradient(45deg, #0400FF, #38B0DE, #0400FF);
-        }
-        .btn-bluesky:hover {
-            background-color: #006EDC;
-            box-shadow: 0 15px 25px var(--shadow-primary), 0 0 20px var(--neon-glow);
-        }
-
-        .btn-youtube {
-            background-color: #FF0000;
-        }
-        .btn-youtube::before {
-            background: linear-gradient(45deg, #A10000, #FF0000, #A10000);
-        }
-        .btn-youtube:hover {
-            background-color: #E60000;
-            box-shadow: 0 15px 25px var(--shadow-hover), 0 0 20px #FF3333;
-        }
-
-        .btn-search {
-            background-color: #0000FF;
-        }
-        .btn-search::before {
-            background: linear-gradient(45deg, #002575, #0051FF, #002575);
-        }
-        .btn-search:hover {
-            background-color: #0000CC;
-            box-shadow: 0 15px 25px var(--shadow-hover), 0 0 20px #3366FF;
-        }
-        .btn-blog {
-            background-color: #e83939;
-        }
-        .btn-blog::before {
-            background: linear-gradient(45deg, #ca3232, #e83939, #ca3232);
-        }
-        .btn-blog:hover {
-            background-color: #ca3232;
-            box-shadow: 0 15px 25px var(--shadow-hover), 0 0 20px #ca3232;
-        }
-            /* ===== BOTÃO THEME ===== */
-            .btn-theme {
-                position: fixed;
-                top: 30px;
-                bottom: auto;
-                right: 30px;
-                ;
-                background-color: #24292e;
-                color: var(--text-primary);
-                border: 2px solid var(--neon-border);
-                box-shadow: 0 5px 15px var(--shadow-primary);
-                padding: 15px 30px;
-                border-radius: 8px;
-                text-decoration: none;
-                font-size: 20px;
-                font-weight: 500;
-                display: flex;
-                align-items: center;
-                cursor: pointer;
-                overflow: hidden;
-                z-index: 1000;
-                transition: all var(--transition-base);
-            }
-            .btn-theme::before {
-                content: '';
-                position: absolute;
-                inset: -2px;
-                background: linear-gradient(45deg, #000, #474747, #000);
-                z-index: -1;
-                filter: blur(8px);
-                opacity: 0;
-                transition: opacity var(--transition-base);
-                border-radius: 8px;
-            }
-
-            .btn-theme:hover {
-                background-color: #1a1e22;
-                box-shadow: 0 15px 25px var(--shadow-hover), 0 0 20px rgba(88, 166, 255, 0.4);
-                transform: translateY(-8px);
-            }
-
-            .btn-theme:hover::before {
-                opacity: 1;
-            }
-                        .btn-theme i {
-                margin-right: 12px;
-                font-size: 26px;
-            }
-
-        /* ===== SEÇÕES ===== */
-        .section {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 80px 20px;
-            background-color: rgba(0, 0, 0, 0.2);
-            border-top: 2px solid var(--neon-border);
-            border-bottom: 2px solid var(--neon-border);
-            margin-top: 100px;
-        }
-
-        /* ===== CARD DISCORD ===== */
-        .discord-card {
-            width: 100%;
-            max-width: 1000px;
-            background-color: rgba(0, 0, 0, 0.7);
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
-            border: 3px solid var(--neon-border);
-            position: relative;
-        }
-
-        .discord-banner {
-            width: 100%;
-            height: 250px;
-            background: url('discord_banner.png') center/cover;
-            border-radius: 12px 12px 0 0;
-        }
-
-        .discord-info {
-            padding: 30px;
-            display: flex;
-            align-items: flex-start;
-            gap: 25px;
-            position: relative;
-        }
-
-        .discord-avatar {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            border: 5px solid var(--bg-dark);
-            background: url('discord_avatar.png') center/cover;
-            margin-top: -80px;
-            box-shadow: 0 5px 20px var(--shadow-hover);
-            flex-shrink: 0;
-            z-index: 1;
-        }
-
-        .discord-text {
-            flex-grow: 1;
-            text-align: left;
-        }
-
-        .discord-name {
-            font-size: 2.2em;
-            font-weight: 700;
-            margin: 0 0 5px;
-            text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
-        }
-
-        .discord-members {
-            font-size: 1.2em;
-            color: var(--accent-light);
-            margin-bottom: 20px;
-        }
-
-        .discord-description-title {
-            font-size: 1.6em;
-            font-weight: 700;
-            margin-bottom: 10px;
-            border-bottom: 1px solid rgba(173, 216, 230, 0.4);
-            padding-bottom: 5px;
-        }
-
-        .discord-description {
-            font-size: 1.1em;
-            color: #B0E0E6;
-            line-height: 1.6;
-            margin: 0;
-        }
-
-        .discord-join-btn {
-            background-color: #5865F2;
-            color: white;
-            padding: 15px 30px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: all var(--transition-base);
-            position: absolute;
-            top: 30px;
-            right: 30px;
-            font-size: 20px;
-            border: 2px solid var(--neon-border);
-            box-shadow: 0 5px 15px var(--shadow-primary);
-        }
-
-        .discord-join-btn::before {
-            content: '';
-            position: absolute;
-            inset: -2px;
-            background: linear-gradient(45deg, #7289DA, #5865F2, #99AAB5);
-            z-index: -1;
-            filter: blur(8px);
-            opacity: 0;
-            transition: opacity var(--transition-base);
-            border-radius: 8px;
-        }
-
-        .discord-join-btn:hover::before {
-            opacity: 1;
-        }
-
-        .discord-join-btn:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.4), 0 0 15px #7289DA;
-            background-color: #4E5D94;
-            border-color: rgba(255, 255, 255, 0.5);
-        }
-
-        /* ===== SEÇÃO STAFF SERVERS ===== */
-        .section-title {
-            font-size: clamp(2rem, 6vw, 3.5rem);
-            font-weight: 700;
-            margin-bottom: 10px;
-            text-shadow: 
-                -2px -2px 0 var(--accent-dark),
-                2px -2px 0 var(--accent-dark),
-                -2px 2px 0 var(--accent-dark),
-                2px 2px 0 var(--accent-dark);
-            text-align: center;
-            letter-spacing: 1px;
-        }
-
-        .section-description {
-            font-size: 1.1em;
-            color: var(--accent-light);
-            margin-bottom: 50px;
-            text-align: center;
-            max-width: 800px;
-        }
-
-        .server-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            width: 100%;
-            max-width: 1200px;
-        }
-
-        .server-card {
-            background-color: rgba(0, 0, 0, 0.7);
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
-            border: 2px solid var(--neon-border);
-            text-decoration: none;
-            color: inherit;
-            text-align: center;
-            transition: all var(--transition-base);
-            animation: float 3s ease-in-out infinite;
-            padding-bottom: 20px;
-        }
-
-        .server-card:hover {
-            transform: translateY(-12px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), 0 0 25px var(--accent-light);
-        }
-
-        .server-banner {
-            width: 100%;
-            height: 150px;
-            background-size: cover;
-            background-position: center;
-            border-radius: 13px 13px 0 0;
-            position: relative;
-        }
-
-        .server-avatar {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            border: 4px solid rgba(0, 0, 0, 0.8);
-            background-size: cover;
-            background-position: center;
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            margin-top: -40px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-            z-index: 2;
-        }
-
-        .server-content {
-            padding: 10px 20px 0;
-            margin-top: 50px;
-        }
-
-        .server-name {
-            font-size: 1.8em;
-            font-weight: 700;
-            margin-bottom: 5px;
-            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
-        }
-
-        .server-role {
-            font-size: 1em;
-            color: var(--accent-light);
-            margin-bottom: 15px;
-            font-weight: 500;
-        }
-
-        .server-members {
-            font-size: 0.9em;
-            color: #B0E0E6;
-            margin: 0;
-        }
-
-        /* ===== MEDIA QUERIES ===== */
-        @media (max-width: 768px) {
-            .section {
-                padding: 50px 15px;
-            }
-
-            .buttons-container {
-                flex-direction: column;
-                gap: 15px;
-                margin-top: 30px;
-            }
-
-            .btn {
-                width: 70%;
-                max-width: 320px;
-                margin: 0 auto;
-            }
-
-            .discord-banner {
-                height: 150px;
-            }
-
-            .discord-avatar {
-                width: 70px;
-                height: 70px;
-                margin-top: -50px;
-            }
-
-            .discord-info {
-                flex-direction: column;
-                align-items: center;
-                text-align: center;
-                padding-top: 5px;
-            }
-
-            .discord-name {
-                margin-top: 10px;
-            }
-
-            .discord-join-btn {
-                position: static;
-                margin-top: 20px;
-                width: calc(100% - 40px);
-            }
-
-            .discord-text {
-                width: 100%;
-                text-align: center;
-            }
-
-            .server-cards {
-                grid-template-columns: 1fr;
-                max-width: 350px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .logo {
-                width: 200px;
-                height: 200px;
-            }
-
-            .btn {
-                font-size: 16px;
-                padding: 10px 20px;
-            }
-
-            .btn i {
-                font-size: 22px;
-            }
-
-            .discord-banner {
-                height: 120px;
-            }
-
-            .discord-avatar {
-                width: 50px;
-                height: 50px;
-                margin-top: -30px;
-            }
-
-            .discord-name {
-                font-size: 1.5em;
-            }
-
-            .discord-members,
-            .discord-description {
-                font-size: 0.8em;
-            }
-
-            .discord-description-title {
-                font-size: 1.2em;
-            }
-
-            .discord-join-btn {
-                font-size: 16px;
-                padding: 8px 15px;
-            }
-
-            .server-name {
-                font-size: 1.5em;
-            }
-
-            .server-role {
-                font-size: 0.9em;
-            }
-
-            .server-members {
-                font-size: 0.8em;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>gnuStella — Produtos & Ferramentas para Devs</title>
+  <meta name="description" content="Produtos digitais e ferramentas para desenvolvedores. Templates, scripts e recursos para acelerar seus projetos.">
+  <meta property="og:title" content="gnuStella">
+  <meta property="og:description" content="Produtos digitais para devs. Templates, scripts e recursos prontos.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg:              #08080F;
+      --surface:         #0F0F1A;
+      --surface-high:    #141424;
+      --border:          rgba(139, 92, 246, 0.18);
+      --border-subtle:   rgba(255, 255, 255, 0.07);
+      --primary:         #8B5CF6;
+      --primary-dim:     rgba(139, 92, 246, 0.12);
+      --secondary:       #22D3EE;
+      --secondary-dim:   rgba(34, 211, 238, 0.1);
+      --text:            #F1F5F9;
+      --text-muted:      #94A3B8;
+      --text-faint:      #475569;
+      --radius:          12px;
+      --radius-lg:       18px;
+      --max-w:           1120px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Subtle grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(139, 92, 246, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 92, 246, 0.035) 1px, transparent 1px);
+      background-size: 52px 52px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ══════════════════════════════
+       NAVIGATION
+    ══════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.25rem, 5vw, 3.5rem);
+      background: rgba(8, 8, 15, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1875rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.125rem;
+    }
+
+    .nav-logo .accent { color: var(--primary); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 1.125rem;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-nav:hover {
+      background: #7C3AED;
+      transform: translateY(-1px);
+    }
+
+    /* Mobile nav */
+    .nav-hamburger {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      color: var(--text-muted);
+      padding: 0.5rem 0.625rem;
+      font-size: 1.125rem;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .nav-hamburger:hover {
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 64px; left: 0; right: 0;
+      background: rgba(8, 8, 15, 0.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1.5rem clamp(1.25rem, 5vw, 3.5rem);
+      z-index: 99;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      transition: color 0.2s;
+    }
+
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a:hover { color: var(--text); }
+
+    /* ══════════════════════════════
+       HERO
+    ══════════════════════════════ */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px clamp(1.25rem, 5vw, 3.5rem) 80px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 900px;
+      height: 700px;
+      background: radial-gradient(ellipse at center,
+        rgba(139, 92, 246, 0.13) 0%,
+        rgba(34, 211, 238, 0.04) 50%,
+        transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.375rem 1rem;
+      background: var(--primary-dim);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--primary);
+      margin-bottom: 2rem;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--secondary);
+      border-radius: 50%;
+      animation: blink 2.4s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(1.4); }
+    }
+
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(3.25rem, 10vw, 6.5rem);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.045em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title .plain {
+      background: linear-gradient(150deg, #E2E8F0 0%, #94A3B8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-title .gradient {
+      background: linear-gradient(135deg, var(--primary) 10%, var(--secondary) 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 0 auto 2.75rem;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 2rem;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #7C3AED;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(139, 92, 246, 0.38);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 2rem;
+      background: transparent;
+      color: var(--text);
+      text-decoration: none;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border);
+      background: var(--surface);
+      transform: translateY(-2px);
+    }
+
+    /* Decorative scroll hint */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-faint);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      font-family: 'JetBrains Mono', monospace;
+      animation: float 2.5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ══════════════════════════════
+       SHARED SECTION STYLES
+    ══════════════════════════════ */
+    .section {
+      position: relative;
+      z-index: 1;
+      padding: 100px clamp(1.25rem, 5vw, 3.5rem);
+    }
+
+    .section-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 580px;
+      margin: 0 auto 4rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.875rem;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.875rem, 4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      margin-bottom: 0.875rem;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    /* ══════════════════════════════
+       PRODUCTS SECTION
+    ══════════════════════════════ */
+    .products-bg {
+      background: linear-gradient(to bottom,
+        transparent,
+        var(--surface) 15%,
+        var(--surface) 85%,
+        transparent);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: var(--surface-high);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+
+    /* Top accent line on hover */
+    .product-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 10%, var(--primary) 50%, transparent 90%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .product-card:hover {
+      border-color: var(--border);
+      transform: translateY(-5px);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .product-card:hover::after { opacity: 1; }
+
+    .product-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .product-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: var(--primary-dim);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .product-pill {
+      padding: 0.25rem 0.75rem;
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .pill-soon {
+      background: var(--secondary-dim);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      color: var(--secondary);
+    }
+
+    .pill-new {
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      color: #34D399;
+    }
+
+    .product-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1875rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .product-desc {
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .product-tags {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      padding: 0.2rem 0.55rem;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6875rem;
+      color: var(--text-faint);
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: auto;
+    }
+
+    .product-price {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.375rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .product-price .currency {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-right: 0.1rem;
+    }
+
+    .btn-buy {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.6rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s, transform 0.15s;
+      text-decoration: none;
+    }
+
+    .btn-buy-active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-buy-active:hover {
+      background: #7C3AED;
+      transform: translateY(-1px);
+    }
+
+    .btn-buy-disabled {
+      background: var(--surface);
+      color: var(--text-faint);
+      border: 1px solid var(--border-subtle);
+      cursor: not-allowed;
+    }
+
+    /* ══════════════════════════════
+       CONTACT SECTION
+    ══════════════════════════════ */
+    .contact-wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 1.125rem;
+      padding: 1.5rem;
+      background: var(--surface-high);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    }
+
+    .contact-card:hover {
+      border-color: var(--border);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .icon-email {
+      background: var(--primary-dim);
+      border: 1px solid var(--border);
+      color: var(--primary);
+    }
+
+    .icon-discord {
+      background: rgba(88, 101, 242, 0.1);
+      border: 1px solid rgba(88, 101, 242, 0.25);
+      color: #5865F2;
+    }
+
+    .contact-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .contact-label {
+      display: block;
+      font-size: 0.775rem;
+      font-weight: 500;
+      color: var(--text-faint);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .contact-arrow {
+      color: var(--text-faint);
+      font-size: 0.875rem;
+      transition: transform 0.2s, color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .contact-card:hover .contact-arrow {
+      transform: translate(3px, -3px);
+      color: var(--primary);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border-subtle);
+      margin: 2rem 0;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 0.875rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.4rem;
+      background: var(--surface-high);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s, border-color 0.2s, transform 0.2s;
+    }
+
+    .social-link:hover {
+      color: var(--text);
+      border-color: var(--border);
+      transform: translateY(-2px);
+    }
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 2rem clamp(1.25rem, 5vw, 3.5rem);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .footer-brand .accent { color: var(--primary); }
+
+    .footer-copy {
+      font-size: 0.8125rem;
+      color: var(--text-faint);
+    }
+
+    /* ══════════════════════════════
+       SCROLL ANIMATIONS
+    ══════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ══════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════ */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; align-items: center; }
+
+      .products-grid { grid-template-columns: 1fr; }
+
+      .contact-grid { grid-template-columns: 1fr; }
+
+      footer { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-primary,
+      .btn-ghost {
+        justify-content: center;
+      }
+
+      .social-row { gap: 0.625rem; }
+
+      .social-link {
+        padding: 0.625rem 1rem;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
 </head>
 <body>
-    <!-- Conteúdo Principal -->
-    <main class="main-content">
-        <img src="icon.png" alt="Reverse Logo" class="logo">
-        <h1 class="title">Reverse Website</h1>
-        <nav class="buttons-container">
-            <a href="https://github.com/reverso1925" target="_blank" class="btn btn-github" aria-label="GitHub">
-                <i class="fa-brands fa-github" aria-hidden="true"></i>GitHub
-            </a>
-            <a href="https://bsky.app/profile/newreverse.site" target="_blank" class="btn btn-bluesky" aria-label="Bluesky">
-                <i class="fa-solid fa-cloud" aria-hidden="true"></i>Bluesky
-            </a>
-            <a href="https://www.youtube.com/@reversehere" target="_blank" class="btn btn-youtube" aria-label="YouTube">
-                <i class="fa-brands fa-youtube" aria-hidden="true"></i>YouTube
-            </a>
-            <a href="/search" class="btn btn-search" aria-label="Pesquisar">
-                <i class="fa fa-search" aria-hidden="true"></i>New Search
-            </a>
-            <a href="https://newreverse.vivaldi.net" class="btn btn-blog">
-            <i class="fas fa-globe" aria-hidden="true"></i>Blog
-            </a>
-        </nav>
-    </main>
 
-    <!-- Seção Discord -->
-    <section class="section" aria-labelledby="discord-title">
-        <div class="discord-card">
-            <div class="discord-banner" role="img" aria-label="Banner do Discord"></div>
-            <div class="discord-info">
-                <div class="discord-avatar" role="img" aria-label="Avatar do Discord"></div>
-                <div class="discord-text">
-                    <h2 class="discord-name" id="discord-title">Clube Reverse</h2>
-                    <p class="discord-members">10 membros</p>
-                    <h3 class="discord-description-title">Meu Servidor</h3>
-                    <p class="discord-description">Este é o meu servidor. Neste servidor, eu interajo com você, faço experimentos sociais e qualquer coisa que um servidor forneça. Venha conversar comigo ou com outras pessoas</p>
-                </div>
-                <a href="https://discord.gg/fGRJmzC5Hf" target="_blank" class="discord-join-btn" aria-label="Entrar no Discord">
-                    Entrar
-                </a>
-            </div>
-        </div>
-    </section>
-        <button id="theme-toggle" class="btn btn-theme" aria-label="Alternar Tema">
-            <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i> Alternar Tema
-        </button>
+  <!-- ══════════ NAVIGATION ══════════ -->
+  <nav aria-label="Navegação principal">
+    <a href="/" class="nav-logo">gnu<span class="accent">Stella</span></a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#produtos">Produtos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <a href="https://discord.gg/fGRJmzC5Hf" target="_blank" rel="noopener noreferrer" class="btn-nav">
+        <i class="fa-brands fa-discord" aria-hidden="true"></i>
+        Discord
+      </a>
+      <button class="nav-hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+  </nav>
 
-    <!-- Seção Servers Staff -->
-    <section class="section" aria-labelledby="staff-title">
-        <h2 class="section-title" id="staff-title">Servers que sou staff</h2>
-        <p class="section-description">Aqui estão alguns dos servidores nos quais faço parte da equipe.</p>
-        <div class="server-cards">
-            <!-- Card 1 -->
-            <a href="https://discord.gg/JT2ek7PCqc" target="_blank" class="server-card" aria-label="Lives Porkinbr">
-                <div class="server-banner" style="background-image: url('banner_porkinbr.png');" role="img" aria-label="Banner Lives Porkinbr"></div>
-                <div class="server-avatar" style="background-image: url('avatar_porkinbr.png');" role="img" aria-label="Avatar Lives Porkinbr"></div>
-                <div class="server-content">
-                    <h3 class="server-name">Lives Porkinbr</h3>
-                    <p class="server-role">Ex Moderador</p>
-                    <p class="server-members">+25.000 membros</p>
-                </div>
-            </a>
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Menu mobile">
+    <a href="#produtos" id="mm-produtos">Produtos</a>
+    <a href="#contato" id="mm-contato">Contato</a>
+    <a href="https://discord.gg/fGRJmzC5Hf" target="_blank" rel="noopener noreferrer">Discord</a>
+    <a href="https://github.com/reverso1925" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div>
 
-            <!-- Card 2 -->
-            <a href="https://discord.gg/wA2QxkVjce" target="_blank" class="server-card" aria-label="Exercitus I">
-                <div class="server-banner" style="background-image: url('banner_exercitus.gif');" role="img" aria-label="Banner Exercitus I"></div>
-                <div class="server-avatar" style="background-image: url('avatar_exercitus.png');" role="img" aria-label="Avatar Exercitus I"></div>
-                <div class="server-content">
-                    <h3 class="server-name">Exercitus I</h3>
-                    <p class="server-role">Ex Gerente</p>
-                    <p class="server-members">+700 membros</p>
-                </div>
-            </a>
+  <!-- ══════════ HERO ══════════ -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="hero-badge" aria-label="Status: dev e produtos digitais">
+        <span class="badge-dot" aria-hidden="true"></span>
+        dev &amp; produtos digitais
+      </div>
+      <h1 id="hero-heading" class="hero-title">
+        <span class="plain">gnu</span><span class="gradient">Stella</span>
+      </h1>
+      <p class="hero-desc">
+        Ferramentas e recursos digitais para desenvolvedores. Templates, scripts e produtos prontos para acelerar seus projetos.
+      </p>
+      <div class="hero-actions">
+        <a href="#produtos" class="btn-primary">
+          <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+          Ver Produtos
+        </a>
+        <a href="https://discord.gg/fGRJmzC5Hf" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+          <i class="fa-brands fa-discord" aria-hidden="true"></i>
+          Entrar no Discord
+        </a>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">
+      <i class="fa-solid fa-chevron-down"></i>
+    </div>
+  </section>
 
-            <!-- Card 3 -->
-            <a href="https://discord.gg/lala-du-discord-680529503750979620" target="_blank" class="server-card" aria-label="Lala du Discord">
-                <div class="server-banner" style="background-image: url('banner_lala.gif');" role="img" aria-label="Banner Lala du Discord"></div>
-                <div class="server-avatar" style="background-image: url('avatar_lala.gif');" role="img" aria-label="Avatar Lala du Discord"></div>
-                <div class="server-content">
-                    <h3 class="server-name">Lala du Discord</h3>
-                    <p class="server-role">Ex Ajudante</p>
-                    <p class="server-members">+60.000 membros</p>
-                </div>
-            </a>
-        </div>
-    </section>
-            <script>
-            const toggleBtn = document.getElementById("theme-toggle");
-            toggleBtn.addEventListener("click", () => {
-                document.documentElement.classList.toggle("theme-dark");
-            });
+  <!-- ══════════ PRODUCTS ══════════ -->
+  <section class="section products-bg" id="produtos" aria-labelledby="produtos-heading">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-tag">// produtos</span>
+        <h2 id="produtos-heading" class="section-title">O que está disponível</h2>
+        <p class="section-sub">Recursos digitais para acelerar seu desenvolvimento. Novos produtos chegando em breve.</p>
+      </div>
 
-        </script>
+      <div class="products-grid">
+
+        <article class="product-card reveal">
+          <div class="product-head">
+            <div class="product-icon" aria-hidden="true"><i class="fa-solid fa-terminal"></i></div>
+            <span class="product-pill pill-soon">Em breve</span>
+          </div>
+          <h3 class="product-name">Scripts &amp; Automações</h3>
+          <p class="product-desc">Scripts prontos para automatizar tarefas repetitivas no seu fluxo de desenvolvimento. Documentação incluída.</p>
+          <div class="product-tags" aria-label="Tecnologias">
+            <span class="tag">bash</span>
+            <span class="tag">python</span>
+            <span class="tag">automation</span>
+          </div>
+          <div class="product-footer">
+            <div class="product-price"><span class="currency">R$</span>—</div>
+            <button class="btn-buy btn-buy-disabled" disabled aria-disabled="true">Em breve</button>
+          </div>
+        </article>
+
+        <article class="product-card reveal" style="transition-delay: 0.1s">
+          <div class="product-head">
+            <div class="product-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></div>
+            <span class="product-pill pill-soon">Em breve</span>
+          </div>
+          <h3 class="product-name">Boilerplates</h3>
+          <p class="product-desc">Templates de projetos com estrutura, tooling e melhores práticas configuradas. Começa a codar em minutos.</p>
+          <div class="product-tags" aria-label="Tecnologias">
+            <span class="tag">html</span>
+            <span class="tag">css</span>
+            <span class="tag">js</span>
+          </div>
+          <div class="product-footer">
+            <div class="product-price"><span class="currency">R$</span>—</div>
+            <button class="btn-buy btn-buy-disabled" disabled aria-disabled="true">Em breve</button>
+          </div>
+        </article>
+
+        <article class="product-card reveal" style="transition-delay: 0.2s">
+          <div class="product-head">
+            <div class="product-icon" aria-hidden="true"><i class="fa-solid fa-book-open"></i></div>
+            <span class="product-pill pill-soon">Em breve</span>
+          </div>
+          <h3 class="product-name">Guias &amp; Referências</h3>
+          <p class="product-desc">Documentação condensada e guias de referência rápida sobre ferramentas, linguagens e tecnologias.</p>
+          <div class="product-tags" aria-label="Formatos">
+            <span class="tag">pdf</span>
+            <span class="tag">markdown</span>
+            <span class="tag">reference</span>
+          </div>
+          <div class="product-footer">
+            <div class="product-price"><span class="currency">R$</span>—</div>
+            <button class="btn-buy btn-buy-disabled" disabled aria-disabled="true">Em breve</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ CONTACT ══════════ -->
+  <section class="section" id="contato" aria-labelledby="contato-heading">
+    <div class="contact-wrapper">
+      <div class="section-header">
+        <span class="section-tag">// contato</span>
+        <h2 id="contato-heading" class="section-title">Entre em contato</h2>
+        <p class="section-sub">Tem uma ideia, dúvida ou quer conversar? Fala comigo por aqui.</p>
+      </div>
+
+      <div class="contact-grid reveal">
+        <a href="mailto:contato@gnustella.dev" class="contact-card" aria-label="Enviar email">
+          <div class="contact-icon icon-email" aria-hidden="true"><i class="fa-solid fa-envelope"></i></div>
+          <div class="contact-info">
+            <span class="contact-label">Email</span>
+            <span class="contact-value">contato@gnustella.dev</span>
+          </div>
+          <i class="fa-solid fa-arrow-up-right contact-arrow" aria-hidden="true"></i>
+        </a>
+        <a href="https://discord.gg/fGRJmzC5Hf" target="_blank" rel="noopener noreferrer" class="contact-card" aria-label="Entrar no Discord">
+          <div class="contact-icon icon-discord" aria-hidden="true"><i class="fa-brands fa-discord"></i></div>
+          <div class="contact-info">
+            <span class="contact-label">Discord</span>
+            <span class="contact-value">Clube Reverse</span>
+          </div>
+          <i class="fa-solid fa-arrow-up-right contact-arrow" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <nav class="social-row reveal" aria-label="Redes sociais">
+        <a href="https://github.com/reverso1925" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
+          GitHub
+        </a>
+        <a href="https://bsky.app/profile/reverso1925.bsky.social" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Bluesky">
+          <i class="fa-solid fa-cloud" aria-hidden="true"></i>
+          Bluesky
+        </a>
+        <a href="https://youtube.com/@reversehere" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">
+          <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+          YouTube
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer>
+    <div class="footer-brand">gnu<span class="accent">Stella</span></div>
+    <span class="footer-copy">&copy; 2025 gnuStella. Todos os direitos reservados.</span>
+  </footer>
+
+  <script>
+    // Scroll-reveal
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      }),
+      { threshold: 0.08 }
+    );
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Mobile menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuLinks = mobileMenu.querySelectorAll('a');
+
+    hamburger.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', String(open));
+      hamburger.querySelector('i').className = open
+        ? 'fa-solid fa-xmark'
+        : 'fa-solid fa-bars';
+    });
+
+    menuLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        hamburger.querySelector('i').className = 'fa-solid fa-bars';
+      });
+    });
+  </script>
 </body>
 </html>
